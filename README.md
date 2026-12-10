@@ -1,16 +1,19 @@
 # E-commerce Conversion & Marketing Performance Analysis
 
 ### An end-to-end data analytics project using Google Analytics 4, BigQuery SQL, and Power BI
+**Author:** Vishvi | Data Analyst Intern | Content Creator | Google Data Analytics Certified
 
-## Project Overview
+## 1. Project Overview
 
 This project analyzes e-commerce website performance using the Google Analytics 4 (GA4) public sample e-commerce dataset available in BigQuery.
 
 The objective is to understand how users discover products, interact with the website, progress through the shopping journey, and complete purchases. The analysis focuses on identifying customer behavior patterns, marketing performance, conversion drop-offs, revenue trends, and product-level performance.
 
-Using 12 SQL analyses, the project translates raw event-level data into business insights and actionable recommendations. The findings are intended to support data-driven decisions related to website conversion, marketing acquisition, product merchandising, and customer experience.
+Using SQL analyses, I translate raw event-level data into business insights and actionable recommendations. The findings are intended to support data-driven decisions related to website conversion, marketing acquisition, product merchandising, and customer experience.
 
-## Business Problem
+---
+
+## 2. Business Problem
 
 The e-commerce business needs to understand:
 
@@ -26,7 +29,24 @@ The e-commerce business needs to understand:
 
 The analysis aims to identify performance patterns and opportunities for further investigation and improvement.
 
-## Dataset
+## Business Questions Answered
+
+1. How many total events and unique users are recorded, and over how many distinct days was website activity tracked?
+2. Which marketing sources and mediums generate the highest number of unique users and website events?
+3. Which events occur most frequently, and what does the event distribution reveal about customer behavior?
+4. What does the raw GA4 event data look like across user activity, device categories, traffic sources, mediums, and purchase revenue?
+5. What is the overall e-commerce performance in terms of product views, cart events, checkout events, completed purchases, and purchase revenue?
+6. How many users visited the website, how many key shopping activities took place, and how much revenue was generated?
+7. How many unique sessions reach each shopping funnel stage, and where does the largest drop-off occur?
+8. Which marketing sources and mediums generate the most sessions, purchases, and the highest session purchase rates?
+9. Which device category generates the most sessions and purchases, and which has the highest session purchase rate?
+10. How many unique transactions occurred, what was the total transaction-level revenue, and what was the average order value?
+11. Which products generate the highest revenue and sell the most units?
+12. How do purchase events and daily revenue change over time?
+
+---
+
+## 3. Dataset
 
 **Dataset:** Google Analytics 4 Obfuscated Sample E-commerce Dataset
 
@@ -45,30 +65,7 @@ The dataset contains GA4 event-level website activity, including user identifier
 Dataset documentation:
 https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset
 
-## Tools & Technologies
-
-- **SQL:** Business analysis, aggregation, grouping, ranking, conditional calculations, session-level analysis, and nested data extraction
-- **Google BigQuery:** Cloud data querying and analysis
-- **Power BI:** Interactive dashboard development and data visualization
-- **Microsoft Excel / CSV:** Query output storage and data review
-- **GitHub:** Project documentation, SQL files, and portfolio presentation
-
-## Business Questions
-
-The project answers 12 business questions:
-
-1. How many total events and unique users are recorded, and over how many distinct days was website activity tracked?
-2. Which marketing sources and mediums generate the highest number of unique users and website events?
-3. Which events occur most frequently, and what does the event distribution reveal about customer behavior?
-4. What does the raw GA4 event data look like across user activity, device categories, traffic sources, mediums, and purchase revenue?
-5. What is the overall e-commerce performance in terms of product views, cart events, checkout events, completed purchases, and purchase revenue?
-6. How many users visited the website, how many key shopping activities took place, and how much revenue was generated?
-7. How many unique sessions reach each shopping funnel stage, and where does the largest drop-off occur?
-8. Which marketing sources and mediums generate the most sessions, purchases, and the highest session purchase rates?
-9. Which device category generates the most sessions and purchases, and which has the highest session purchase rate?
-10. How many unique transactions occurred, what was the total transaction-level revenue, and what was the average order value?
-11. Which products generate the highest revenue and sell the most units?
-12. How do purchase events and daily revenue change over time?
+---
 
 ## Key Performance Indicators
 
