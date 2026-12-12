@@ -1,24 +1,29 @@
 # E-commerce Conversion & Marketing Performance Analysis
 
-### An end-to-end data analytics project using Google Analytics 4, BigQuery SQL, and Power BI
+**An end-to-end data analytics project using Google Analytics 4, BigQuery SQL, and Power BI**
+
 **Author:** Vishvi | Data Analyst Intern | Content Creator | Google Data Analytics Certified
 
 ## 1. Project Overview
 
-This project analyzes e-commerce website performance using the Google Analytics 4 (GA4) public sample e-commerce dataset available in BigQuery.
+This project analyses e-commerce website performance using the Google Analytics 4 (GA4) public sample e-commerce dataset available in Google BigQuery.
 
-The objective is to understand how users discover products, interact with the website, progress through the shopping journey, and complete purchases. The analysis focuses on identifying customer behavior patterns, marketing performance, conversion drop-offs, revenue trends, and product-level performance.
+The objective is to understand how users discover products, interact with the website, move through the shopping journey, and complete purchases. I wanted to investigate customer behaviour, marketing performance, conversion drop-offs, revenue patterns, and product performance.
 
-Using SQL analyses, I translate raw event-level data into business insights and actionable recommendations. The findings are intended to support data-driven decisions related to website conversion, marketing acquisition, product merchandising, and customer experience.
+This is an independent portfolio case study based on a publicly available dataset. I approached it through a hypothetical business scenario to understand how a Data Analyst can use website activity data to answer business questions and support better decisions.
 
 ---
 
 ## 2. Business Problem
 
-The e-commerce business needs to understand:
+An e-commerce business wants to understand how its website is performing. The management team needs to know where visitors are coming from, how they interact with products, where they leave the shopping journey, and which products and marketing channels contribute to performance.
 
-- How much website traffic and user activity is being generated?
-- Which marketing sources and mediums attract the most users?
+The analysis focuses on identifying these patterns and finding opportunities to improve website conversion, marketing decisions, and the overall shopping experience.
+
+### Business Questions Answered
+
+- How many total events and unique users are recorded?
+- Which marketing sources and mediums generate the highest number of users?
 - Which website events occur most frequently?
 - Where do users drop off during the shopping journey?
 - Which devices generate the most sessions and purchases?
@@ -27,47 +32,75 @@ The e-commerce business needs to understand:
 - Which products generate the highest revenue and sell the most units?
 - How do purchase activity and revenue change over time?
 
-The analysis aims to identify performance patterns and opportunities for further investigation and improvement.
-
-## Business Questions Answered
-
-1. How many total events and unique users are recorded, and over how many distinct days was website activity tracked?
-2. Which marketing sources and mediums generate the highest number of unique users and website events?
-3. Which events occur most frequently, and what does the event distribution reveal about customer behavior?
-4. What does the raw GA4 event data look like across user activity, device categories, traffic sources, mediums, and purchase revenue?
-5. What is the overall e-commerce performance in terms of product views, cart events, checkout events, completed purchases, and purchase revenue?
-6. How many users visited the website, how many key shopping activities took place, and how much revenue was generated?
-7. How many unique sessions reach each shopping funnel stage, and where does the largest drop-off occur?
-8. Which marketing sources and mediums generate the most sessions, purchases, and the highest session purchase rates?
-9. Which device category generates the most sessions and purchases, and which has the highest session purchase rate?
-10. How many unique transactions occurred, what was the total transaction-level revenue, and what was the average order value?
-11. Which products generate the highest revenue and sell the most units?
-12. How do purchase events and daily revenue change over time?
-
 ---
 
 ## 3. Dataset
 
-**Dataset:** Google Analytics 4 Obfuscated Sample E-commerce Dataset
-
-**Source:** Google BigQuery Public Dataset
+**Source:** Google BigQuery Public Dataset — GA4 Obfuscated Sample E-commerce Dataset
 
 **Table:**
 
 `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
 
-**Analysis period:** November 1, 2020 – January 31, 2021
+**Analysis Period:** November 1, 2020 – January 31, 2021
 
-**Distinct days of activity:** 92
+The dataset contains GA4 website activity, including user identifiers, event names, device categories, traffic source information, e-commerce events, and product item data.
 
-The dataset contains GA4 event-level website activity, including user identifiers, event names, device categories, traffic source information, e-commerce events, and product item data.
+### Dataset Overview
 
-Dataset documentation:
+| Dataset Attribute | Value |
+|---|---:|
+| Total Events | 4,295,584 |
+| Total Users | 270,154 |
+| Distinct Days | 92 |
+| Purchase Events | 5,692 |
+
+The dataset helped me investigate website engagement, product interactions, shopping funnel activity, marketing acquisition, and purchase performance.
+
+**Dataset Documentation:**  
 https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset
 
 ---
 
-## Key Performance Indicators
+## 4. Business Questions and Analytical Approach
+
+I used Google BigQuery and SQL to explore the dataset and answer 12 business questions.
+
+The analysis covered:
+
+1. Overall website activity and unique users.
+2. Marketing sources and mediums by users and events.
+3. Website event distribution.
+4. Raw GA4 event data and its structure.
+5. Overall e-commerce event performance.
+6. Website users, shopping activities, and purchase event revenue.
+7. Shopping funnel analysis using unique sessions.
+8. Marketing session performance and purchase rates.
+9. Device-wise session and purchase performance.
+10. Unique transactions, transaction revenue, and average order value.
+11. Product revenue and units sold.
+12. Daily purchase activity and revenue trends.
+
+### SQL Concepts Used
+
+- Aggregate functions: `COUNT`, `SUM`, `AVG`
+- `DISTINCT` counts
+- `GROUP BY` and `ORDER BY`
+- Conditional aggregation
+- Session-level analysis
+- Funnel analysis
+- Conversion rate calculations
+- Nested and repeated data handling using `UNNEST`
+- GA4 event parameter extraction
+- Revenue and transaction analysis
+- Product performance analysis
+- Daily time-series analysis
+
+---
+
+## 5. Key Performance Indicators
+
+The following metrics establish the overall performance of the e-commerce website.
 
 | KPI | Result |
 |---|---:|
@@ -83,282 +116,256 @@ https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset
 | Transaction-Level Revenue | $360,837 |
 | Average Order Value | $81.05 |
 
-*Note: The two revenue metrics use different query definitions and require reconciliation before being treated as a single financial KPI.*
+**Note:** Purchase event revenue and transaction-level revenue come from different query definitions. They differ by $1,328 and require reconciliation before being treated as one financial KPI.
 
-## Key Findings
+---
 
-### 1. Website Traffic and User Activity
+## 6. Key Findings and Analysis
 
-The dataset recorded 4.29 million events across 270,154 distinct pseudonymous users and 92 distinct days.
+### 6.1 Overall Website Activity
 
-This establishes the baseline for evaluating user engagement, shopping activity, and purchase conversion.
+The dataset recorded 4,295,584 events across 270,154 unique pseudonymous users over 92 distinct days.
 
-### 2. Marketing Acquisition Performance
+This provided the starting point for understanding website activity and investigating how visitors interact with the e-commerce store.
 
-Google organic was the leading source-medium group by unique users in the event-level acquisition analysis.
+| Metric | Result |
+|---|---:|
+| Total Events | 4,295,584 |
+| Unique Users | 270,154 |
+| Distinct Days | 92 |
 
-- Google / Organic: 103,487 unique users
-- Direct / None: 75,951 unique users
-- Google / CPC: 15,527 unique users
+**Key Insight:**
 
-The analysis provides a basis for comparing acquisition groups. Attribution definitions should be considered when interpreting results.
+The website generated more than 4.29 million recorded events during the analysis period. These events provided the foundation for investigating user engagement, product interest, and purchase activity.
 
-### 3. Website Event Distribution
+### 6.2 Marketing Acquisition Performance
 
-The most frequent events included:
+Google / Organic generated the highest number of unique users among the reported source-medium groups.
 
-- Page View: 1,350,428
-- User Engagement: 1,058,721
-- Scroll: 493,072
-- View Item: 386,068
-- Session Start: 354,970
+| Source / Medium | Unique Users |
+|---|---:|
+| Google / Organic | 103,487 |
+| Direct / None | 75,951 |
+| Google / CPC | 15,527 |
 
-Page views and user engagement represent a substantial share of recorded website activity.
+**Key Insight:**
 
-### 4. Shopping Funnel Analysis
+Google / Organic was the leading source-medium group by unique users, followed by Direct / None.
 
-| Funnel Stage | Sessions |
+This gives the business a starting point for comparing acquisition performance. However, source-medium definitions and incomplete attribution values should be considered before making marketing investment decisions.
+
+### 6.3 Website Event Distribution
+
+The most frequently recorded website events were:
+
+| Event Name | Event Count |
+|---|---:|
+| Page View | 1,350,428 |
+| User Engagement | 1,058,721 |
+| Scroll | 493,072 |
+| View Item | 386,068 |
+| Session Start | 354,970 |
+
+**Key Insight:**
+
+Page views and user engagement represented a substantial share of recorded website activity.
+
+Product views were also frequent, providing a useful starting point for investigating how visitors move from browsing products to making purchases.
+
+### 6.4 Shopping Funnel Analysis
+
+I analysed unique sessions across four shopping funnel stages to understand how visitors progressed through the shopping journey.
+
+| Funnel Stage | Unique Sessions |
 |---|---:|
 | Product View | 77,020 |
 | Add to Cart | 15,188 |
 | Begin Checkout | 11,106 |
 | Purchase | 4,848 |
 
-The largest stage-to-stage drop-off occurred between product viewing and cart addition.
+**Key Insight:**
 
-Approximately 19.72% of product-view sessions progressed to cart sessions. This represents an opportunity to investigate product-page effectiveness, pricing information, availability, and add-to-cart usability.
+The largest stage-to-stage drop-off occurred between product viewing and adding a product to the cart.
 
-### 5. Device Performance
+Only 19.72% of product-view sessions progressed to cart sessions.
 
-| Device | Total Sessions | Purchase Sessions | Purchase Rate |
+This suggests an opportunity to investigate product-page effectiveness, pricing information, product availability, and the visibility of add-to-cart controls.
+
+### 6.5 Device Performance
+
+| Device Category | Total Sessions | Purchase Sessions | Purchase Rate |
 |---|---:|---:|---:|
 | Mobile | 143,185 | 1,995 | 1.39% |
 | Desktop | 208,942 | 2,749 | 1.32% |
 | Tablet | 8,002 | 104 | 1.30% |
 
-Desktop generated the largest number of sessions and purchase sessions, while mobile had the highest session purchase rate among the three device categories.
+**Key Insight:**
 
-The rate differences are small and should be interpreted carefully.
+Desktop generated the highest number of sessions and purchase sessions, while mobile recorded the highest session purchase rate at 1.39%.
 
-### 6. Marketing Session Performance
+The differences between device purchase rates are relatively small, so further investigation would be needed before drawing strong conclusions about device experience.
 
-The Google Merchandise Store referral group recorded a session purchase rate of 2.03% in the supplied analysis.
+### 6.6 Marketing Session Performance
 
-The `(data deleted) / (data deleted)` group recorded a rate of 3.14%, but this group has incomplete attribution information and should not be treated as a reliable marketing source without further validation.
+The session-level marketing analysis showed differences in purchase rates across source-medium groups.
 
-### 7. Revenue and Transaction Analysis
+| Source / Medium | Sessions | Purchase Sessions | Purchase Rate |
+|---|---:|---:|---:|
+| Google / Organic | 112,678 | 1,250 | 1.11% |
+| Direct / None | 83,459 | 1,079 | 1.29% |
+| Google Merchandise Store / Referral | 28,849 | 585 | 2.03% |
+| Google / CPC | 15,617 | 153 | 0.98% |
+| (Data Deleted) / (Data Deleted) | 22,233 | 698 | 3.14% |
 
-The transaction-level analysis reported:
+**Key Insight:**
 
-- Total Transactions: 4,452
-- Total Transaction Revenue: $360,837
-- Average Order Value: $81.05
+The Google Merchandise Store referral group recorded a session purchase rate of 2.03%.
 
-The difference between transaction-level revenue and purchase event revenue should be investigated before final financial reporting.
+The `(data deleted) / (data deleted)` group recorded a higher rate of 3.14%, but its attribution information is incomplete. Therefore, it should not be treated as a reliable marketing source without further validation.
 
-### 8. Product Performance
+This analysis highlights why traffic volume and purchase rate should be considered together when evaluating acquisition performance.
+
+### 6.7 Revenue and Transaction Analysis
+
+The transaction-level analysis provided the following results:
+
+| Metric | Result |
+|---|---:|
+| Unique Transactions | 4,452 |
+| Transaction-Level Revenue | $360,837 |
+| Average Order Value | $81.05 |
+
+**Key Insight:**
+
+The analysis recorded 4,452 unique transactions and $360,837 in transaction-level revenue.
+
+The average order value was $81.05.
+
+The transaction-level revenue differs from the purchase event revenue of $362,165. These metrics have different query definitions, so the difference needs to be investigated before final financial reporting.
+
+### 6.8 Product Performance
+
+The product analysis helped identify items generating higher revenue and items selling in larger quantities.
 
 The highest-revenue product among the listed top 20 products was:
 
 **Google Zip Hoodie F/C**
 
-- Units Sold: 273
-- Product Revenue: $13,788
+| Metric | Result |
+|---|---:|
+| Units Sold | 273 |
+| Product Revenue | $13,788 |
 
-Super G Unisex Joggers recorded the highest units sold among the listed top 20 products, with 308 units.
+Another notable product was **Super G Unisex Joggers**, which recorded 308 units sold among the listed top 20 products.
 
-This highlights the distinction between products that generate high revenue and products that sell in higher quantities.
+**Key Insight:**
 
-### 9. Daily Trends
+The results show that the product generating the highest revenue is not necessarily the product selling the highest number of units.
 
-Daily purchase events and revenue fluctuated throughout the analysis period.
+This distinction is useful when evaluating product performance and planning merchandising activities.
 
-Daily trend analysis can help identify high-performing periods, unusual changes, and potential seasonal patterns. Additional investigation would be required to explain the causes of these fluctuations.
+### 6.9 Daily Purchase and Revenue Trends
 
-## Business Recommendations
+Daily trend analysis was included to investigate changes in purchase activity and revenue over time.
 
-### 1. Investigate Product-Page Conversion
+The available daily trend output showed fluctuations in daily purchase activity and revenue. However, the supplied result covered only part of the 92-day analysis period.
 
-The largest observed funnel drop-off was between product viewing and cart addition.
+**Key Insight:**
 
-Recommended investigation:
-- Review product descriptions and images.
-- Check the visibility and usability of add-to-cart controls.
-- Examine pricing and shipping information.
-- Review product availability.
-- Compare product-page performance across devices.
+Daily revenue and purchase activity can help identify changes in website performance and potential seasonal patterns.
+
+The available daily results are not sufficient to identify the final highest- or lowest-performing day across the complete analysis period. The full 92-day output needs to be validated before making those comparisons.
+
+---
+
+## 7. Business Recommendations
+
+Based on the descriptive findings, I would suggest the business investigate the following opportunities.
+
+### 7.1 Improve Product-Page Conversion
+
+Only 19.72% of product-view sessions progressed to cart sessions.
+
+Review product descriptions, images, pricing information, shipping details, product availability, and add-to-cart usability.
 
 **Metric to monitor:** Product-view-to-cart conversion rate.
 
-### 2. Review Checkout Performance
+### 7.2 Review Checkout Performance
 
-The checkout-to-purchase stage showed a substantial drop-off.
+The checkout-to-purchase stage also showed a drop-off.
 
-Recommended investigation:
-- Review checkout steps.
-- Evaluate form usability.
-- Examine payment-related errors if available.
-- Review shipping cost visibility.
-- Analyze checkout behavior by device.
+Investigate checkout steps, form usability, payment-related errors, shipping cost visibility, and device-specific checkout experiences.
 
 **Metric to monitor:** Checkout-to-purchase conversion rate.
 
-### 3. Monitor Marketing Acquisition
+### 7.3 Improve Marketing Performance Monitoring
 
-Evaluate marketing source-medium groups using clear attribution definitions.
+Compare traffic volume and purchase conversion across source-medium groups using clear attribution definitions.
 
-Recommended investigation:
-- Compare traffic volume and purchase conversion.
-- Review source-medium groups with missing attribution.
-- Investigate the quality of organic, paid, direct, and referral traffic.
+Investigate incomplete attribution values before using them to evaluate individual marketing channels.
 
 **Metrics to monitor:** Sessions, purchase sessions, session purchase rate, and revenue by acquisition group.
 
-### 4. Investigate Device Experience
+### 7.4 Investigate Device Experience
 
-Mobile had the highest session purchase rate in the supplied results, while desktop generated the highest session and purchase volumes.
+Mobile recorded the highest session purchase rate, while desktop generated the highest session and purchase volumes.
 
-Recommended investigation:
-- Review device-specific landing pages.
-- Compare checkout completion.
-- Evaluate user experience on mobile and desktop.
-- Investigate differences by acquisition source.
+Compare landing pages, product browsing, and checkout experiences across devices to identify possible usability differences.
 
-**Metric to monitor:** Session purchase rate by device.
+**Metric to monitor:** Session purchase rate by device category.
 
-### 5. Use Product Performance for Merchandising
+### 7.5 Use Product Performance for Merchandising
 
-Analyze top products by revenue and units sold.
+Google Zip Hoodie F/C generated the highest revenue among the listed top 20 products, while Super G Unisex Joggers recorded the highest unit sales in that group.
 
-Recommended investigation:
-- Review high-revenue products.
-- Compare units sold and revenue contribution.
-- Explore product recommendations and merchandising placement.
-- Investigate product-level conversion if product impression and purchase data are available.
+Review high-revenue products and high-volume products separately. Explore product placement, recommendations, and merchandising opportunities.
 
 **Metrics to monitor:** Product revenue, units sold, and product conversion rate.
 
-## Dashboard
+### 7.6 Monitor Daily Performance
 
-The planned dashboard consists of three pages:
+Daily purchase activity and revenue should be monitored using the complete analysis period.
 
-### Page 1 — Overview
-- KPI cards
-- Website traffic and user activity
-- Shopping funnel overview
-- Daily revenue trend
-- Acquisition and device overview
+Load and validate all 92 days before identifying final peak and low-performing periods.
 
-### Page 2 — Analysis
-- Event distribution
-- Marketing source-medium performance
-- Device performance
-- Top 20 products by revenue
-- Daily purchase and revenue analysis
+**Metrics to monitor:** Daily purchase events and daily revenue.
 
-### Page 3 — Insights & Recommendations
-- Key analytical findings
-- Business opportunities
-- Recommended actions
-- Supporting metrics and KPI monitoring
+---
 
-## SQL Skills Demonstrated
+## 8. Dataset Attribution
 
-- Aggregate functions: `COUNT`, `SUM`, `AVG`
-- Distinct counts
-- `GROUP BY`
-- `ORDER BY`
-- Conditional aggregation
-- Session-level analysis
-- Funnel analysis
-- Conversion rate calculations
-- Nested and repeated data handling using `UNNEST`
-- GA4 event parameter extraction
-- Revenue and transaction analysis
-- Product performance analysis
-- Daily time-series analysis
+**Dataset:** Google Analytics 4 Obfuscated Sample E-commerce Dataset
 
-## Project Structure
+**Source:** Google BigQuery Public Dataset
 
-```text
-E-commerce-Conversion-Marketing-Analysis/
-│
-├── SQL/
-│   ├── Ques 1.sql
-│   ├── Ques 2.sql
-│   ├── Ques 3.sql
-│   ├── Ques 4.sql
-│   ├── Ques 5.sql
-│   ├── Ques 6.sql
-│   ├── Ques 7.sql
-│   ├── Ques 8.sql
-│   ├── Ques 9.sql
-│   ├── Ques 10.sql
-│   ├── Ques 11.sql
-│   └── Ques 12.sql
-│
-├── Data/
-│   └── Query_Results/
-│       ├── overall_kpis.csv
-│       ├── event_distribution.csv
-│       ├── marketing_performance.csv
-│       ├── funnel_analysis.csv
-│       ├── device_performance.csv
-│       ├── revenue_analysis.csv
-│       ├── product_performance.csv
-│       └── daily_trend.csv
-│
-├── Dashboard/
-│   └── Ecommerce_Performance_Dashboard.pbix
-│
-├── Screenshots/
-│   ├── overview.png
-│   ├── analysis.png
-│   └── recommendations.png
-│
-└── README.md
-```
+**Documentation:** https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset
 
-*Update this structure to match the files actually included in the repository.*
+This project was completed independently for learning and portfolio development purposes.
 
-## Limitations
+---
 
-- The dataset is a public sample and does not represent live company data.
-- User identifiers are pseudonymous.
-- Attribution values may contain incomplete or obfuscated information.
-- Event-level and session-level metrics are not interchangeable.
-- Event presence alone does not prove the chronological order of funnel steps.
-- Revenue metrics require consistent definitions and reconciliation.
-- Observational data identifies patterns, not causal relationships.
-- Recommendations are proposed opportunities for investigation, not proven solutions.
+## 8. My Thought Process
 
-## Conclusion
+With my growing experience in Data Analytics, I realised that problem-solving is one of the most important skills a Data Analyst needs. I wanted to work on a project that would help me understand how businesses use website data to make decisions, so I picked E-commerce Conversion and Marketing Performance Analysis.
 
-This project demonstrates an end-to-end analytical workflow using GA4 event data and BigQuery SQL.
+Most people assume that Data Analytics is all about numbers, queries, and dashboards. However, I wanted to approach this project from a business problem first. I started by understanding what an e-commerce business would want to know about its customers, website performance, marketing activities, and sales.
 
-The analysis investigates website activity, acquisition performance, user behavior, shopping funnel conversion, device performance, revenue, product sales, and daily trends.
+After that, I explored the GA4 sample dataset available in BigQuery and started writing SQL queries to answer the business questions. I worked on overall website activity, marketing acquisition, event distribution, shopping funnel analysis, device performance, transactions, and product revenue.
 
-The key opportunity identified is the product-view-to-cart transition, where the largest funnel drop-off occurred. Additional opportunities include reviewing checkout performance, marketing attribution, device experience, and product merchandising.
+The most interesting part for me was the shopping funnel. I could see that the largest drop-off happened between product viewing and adding items to the cart. This helped me understand how raw website events can be translated into a business opportunity.
 
-The project demonstrates the ability to translate business questions into SQL analysis, interpret data, identify potential opportunities, and communicate findings through a business-focused dashboard.
+Moving forward, I used the query results to identify insights and develop recommendations. I also planned a Power BI dashboard to present the important metrics and findings in a more understandable way.
 
-## Skills & Learning Outcomes
+This project helped me practise SQL, understand GA4 event data, think from a business perspective, and communicate analytical findings. I have also learned that a good analysis is not just about finding the highest number or calculating a percentage. It is about understanding what the numbers mean, what they do not tell us, and what the business can investigate next.
 
-- Business problem framing
-- Analytical thinking
-- SQL querying in BigQuery
-- GA4 event data analysis
-- E-commerce KPI analysis
-- Conversion funnel analysis
-- Marketing performance analysis
-- Revenue and product analysis
-- Data visualization in Power BI
-- Business insight communication
-- Data-driven recommendations
+I have included the important findings and my analytical approach in this project so that anyone exploring it can understand not only the results but also the thinking behind them.
 
-## Author
+If you would like to discuss this project or connect with me as I continue learning and growing in Data Analytics, feel free to connect!
 
-Data Analytics Portfolio Project
+---
 
-**Tools:** Google BigQuery | SQL | Power BI | GitHub
+## 10. Connect:
 
+LinkedIn: www.linkedin.com/in/vishvi-vishvi-518046360
+
+YouTube: https://youtube.com/@herbetterlife0807?si=b05mOzxeXaHSH0hF
