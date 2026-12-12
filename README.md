@@ -62,24 +62,9 @@ https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset
 
 ---
 
-## 4. Business Questions and Analytical Approach
+## 4. Analytical Approach
 
-I used Google BigQuery and SQL to explore the dataset and answer 12 business questions.
-
-The analysis covered:
-
-1. Overall website activity and unique users.
-2. Marketing sources and mediums by users and events.
-3. Website event distribution.
-4. Raw GA4 event data and its structure.
-5. Overall e-commerce event performance.
-6. Website users, shopping activities, and purchase event revenue.
-7. Shopping funnel analysis using unique sessions.
-8. Marketing session performance and purchase rates.
-9. Device-wise session and purchase performance.
-10. Unique transactions, transaction revenue, and average order value.
-11. Product revenue and units sold.
-12. Daily purchase activity and revenue trends.
+I used Google BigQuery and SQL to explore the dataset.
 
 ### SQL Concepts Used
 
