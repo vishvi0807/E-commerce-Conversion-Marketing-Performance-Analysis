@@ -1,6 +1,6 @@
 # E-commerce Conversion & Marketing Performance Analysis
 
-**An end-to-end data analytics project using Google Analytics 4, BigQuery SQL, and Power BI**
+An end-to-end data analytics project using Google Analytics 4, BigQuery SQL, and Power BI.
 
 **Author:** Vishvi | Data Analyst Intern | Content Creator | Google Data Analytics Certified
 
@@ -11,8 +11,6 @@ This project analyses e-commerce website performance using the Google Analytics 
 The objective is to understand how users discover products, interact with the website, move through the shopping journey, and complete purchases. I wanted to investigate customer behaviour, marketing performance, conversion drop-offs, revenue patterns, and product performance.
 
 This is an independent portfolio case study based on a publicly available dataset. I approached it through a hypothetical business scenario to understand how a Data Analyst can use website activity data to answer business questions and support better decisions.
-
----
 
 ## 2. Business Problem
 
@@ -32,8 +30,6 @@ The analysis focuses on identifying these patterns and finding opportunities to 
 - Which products generate the highest revenue and sell the most units?
 - How do purchase activity and revenue change over time?
 
----
-
 ## 3. Dataset
 
 **Source:** Google BigQuery Public Dataset — GA4 Obfuscated Sample E-commerce Dataset
@@ -50,60 +46,71 @@ The dataset contains GA4 website activity, including user identifiers, event nam
 
 | Dataset Attribute | Value |
 |---|---:|
-| Total Events | 4,295,584 |
+| Total Events | 4,219,132 |
 | Total Users | 270,154 |
 | Distinct Days | 92 |
 | Purchase Events | 5,692 |
 
 The dataset helped me investigate website engagement, product interactions, shopping funnel activity, marketing acquisition, and purchase performance.
 
-**Dataset Documentation:**  
-https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset
+**Dataset Documentation:**
 
----
+https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset
 
 ## 4. Analytical Approach
 
-I used Google BigQuery and SQL to explore the dataset.
+I used Google BigQuery and SQL to explore the dataset and Power BI to present the analytical results through an interactive dashboard.
 
 ### SQL Concepts Used
 
-- Aggregate functions: `COUNT`, `SUM`, `AVG`
-- `DISTINCT` counts
-- `GROUP BY` and `ORDER BY`
+- Aggregate functions: COUNT, SUM, AVG
+- DISTINCT counts
+- GROUP BY and ORDER BY
 - Conditional aggregation
 - Session-level analysis
 - Funnel analysis
 - Conversion rate calculations
-- Nested and repeated data handling using `UNNEST`
+- Nested and repeated data handling using UNNEST
 - GA4 event parameter extraction
 - Revenue and transaction analysis
 - Product performance analysis
 - Daily time-series analysis
 
----
+### Power BI Dashboard
+
+The dashboard presents website performance and analytical findings across three pages:
+
+- **Overview:** Presents the main KPIs and overall website performance.
+- **Analysis:** Explores marketing acquisition, device performance, shopping funnel activity, and product performance.
+- **Insights:** Summarises key findings, business implications, and recommendations.
 
 ## 5. Key Performance Indicators
 
-The following metrics establish the overall performance of the e-commerce website.
+The following seven KPI cards establish the overall performance of the e-commerce website in the Power BI dashboard.
 
-| KPI | Result |
+| Dashboard KPI | Result |
 |---|---:|
-| Total Events | 4,295,584 |
+| Total Revenue | $360,837 |
+| Total Transactions | 4,452 |
 | Total Users | 270,154 |
-| Distinct Days | 92 |
+| Total Events | 4,219,132 |
 | Purchase Events | 5,692 |
+| Average Order Value (AOV) | $81.05 |
+| Total Purchase Revenue | $362,165 |
+
+### Additional Analytical Metrics
+
+| Metric | Result |
+|---|---:|
+| Distinct Days | 92 |
 | Product View Events | 386,068 |
 | Add-to-Cart Events | 58,543 |
 | Checkout Events | 38,757 |
-| Purchase Event Revenue | $362,165 |
 | Unique Transactions | 4,452 |
 | Transaction-Level Revenue | $360,837 |
-| Average Order Value | $81.05 |
+| Purchase Event Revenue | $362,165 |
 
 **Note:** Purchase event revenue and transaction-level revenue come from different query definitions. They differ by $1,328 and require reconciliation before being treated as one financial KPI.
-
----
 
 ## 6. Key Findings and Analysis
 
@@ -115,13 +122,13 @@ This provided the starting point for understanding website activity and investig
 
 | Metric | Result |
 |---|---:|
-| Total Events | 4,295,584 |
+| Total Events | 4,219,132 |
 | Unique Users | 270,154 |
 | Distinct Days | 92 |
 
 **Key Insight:**
 
-The website generated more than 4.29 million recorded events during the analysis period. These events provided the foundation for investigating user engagement, product interest, and purchase activity.
+The website generated more than 4.21 million recorded events during the analysis period. These events provided the foundation for investigating user engagement, product interest, and purchase activity.
 
 ### 6.2 Marketing Acquisition Performance
 
@@ -206,7 +213,7 @@ The session-level marketing analysis showed differences in purchase rates across
 
 The Google Merchandise Store referral group recorded a session purchase rate of 2.03%.
 
-The `(data deleted) / (data deleted)` group recorded a higher rate of 3.14%, but its attribution information is incomplete. Therefore, it should not be treated as a reliable marketing source without further validation.
+The (data deleted) / (data deleted) group recorded a higher rate of 3.14%, but its attribution information is incomplete. Therefore, it should not be treated as a reliable marketing source without further validation.
 
 This analysis highlights why traffic volume and purchase rate should be considered together when evaluating acquisition performance.
 
@@ -241,7 +248,7 @@ The highest-revenue product among the listed top 20 products was:
 | Units Sold | 273 |
 | Product Revenue | $13,788 |
 
-Another notable product was **Super G Unisex Joggers**, which recorded 308 units sold among the listed top 20 products.
+Another notable product was Super G Unisex Joggers, which recorded 308 units sold among the listed top 20 products.
 
 **Key Insight:**
 
@@ -251,17 +258,17 @@ This distinction is useful when evaluating product performance and planning merc
 
 ### 6.9 Daily Purchase and Revenue Trends
 
-Daily trend analysis was included to investigate changes in purchase activity and revenue over time.
+Daily trend analysis was included to investigate changes in daily purchase activity and revenue over time.
 
-The available daily trend output showed fluctuations in daily purchase activity and revenue. However, the supplied result covered only part of the 92-day analysis period.
+The overall dataset covers November 1, 2020 – January 31, 2021. However, the Daily Revenue visual in the Power BI dashboard currently displays data from November 1, 2020 – December 20, 2020.
+
+The visual is therefore labelled **Daily Revenue Trend (Partial Period)** to make its reporting coverage clear.
 
 **Key Insight:**
 
 Daily revenue and purchase activity can help identify changes in website performance and potential seasonal patterns.
 
-The available daily results are not sufficient to identify the final highest- or lowest-performing day across the complete analysis period. The full 92-day output needs to be validated before making those comparisons.
-
----
+However, the available daily trend visual does not cover the complete 92-day analysis period. The full reporting period needs to be validated before making comparisons about the overall highest- or lowest-performing day.
 
 ## 7. Business Recommendations
 
@@ -311,11 +318,9 @@ Review high-revenue products and high-volume products separately. Explore produc
 
 Daily purchase activity and revenue should be monitored using the complete analysis period.
 
-Load and validate all 92 days before identifying final peak and low-performing periods.
+The current Daily Revenue visual covers only November 1 – December 20, 2020. The remaining dates should be loaded and validated before identifying full-period peak and low-performing days.
 
 **Metrics to monitor:** Daily purchase events and daily revenue.
-
----
 
 ## 8. Dataset Attribution
 
@@ -326,8 +331,6 @@ Load and validate all 92 days before identifying final peak and low-performing p
 **Documentation:** https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset
 
 This project was completed independently for learning and portfolio development purposes.
-
----
 
 ## 9. My Thought Process
 
