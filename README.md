@@ -329,7 +329,7 @@ This project was completed independently for learning and portfolio development 
 
 ---
 
-## 8. My Thought Process
+## 9. My Thought Process
 
 With my growing experience in Data Analytics, I realised that problem-solving is one of the most important skills a Data Analyst needs. I wanted to work on a project that would help me understand how businesses use website data to make decisions, so I picked E-commerce Conversion and Marketing Performance Analysis.
 
